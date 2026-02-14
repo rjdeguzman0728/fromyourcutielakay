@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitation for Mulluong</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f4f1ea; /* Palette from Pinterest link */
+            --accent-green: #7d8c79;
+            --text-dark: #3a3a3a;
+            --gold: #b89a67;
+            --paper: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            perspective: 2000px;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Flipbook Container */
+        .book {
+            width: 400px;
+            height: 580px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+
+        .page {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: left;
+            transform-style: preserve-3d;
+            transition: transform 1.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+            cursor: pointer;
+        }
+
+        .front, .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 0 10px 10px 0;
+            box-shadow: inset -5px 0 20px rgba(0,0,0,0.1), 5px 0 15px rgba(0,0,0,0.2);
+            padding: 30px;
+            box-sizing: border-box;
+            background-color: var(--paper);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .back {
+            transform: rotateY(180deg);
+            border-radius: 10px 0 0 10px;
+            background-color: #fafafa;
+        }
+
+        .page.flipped {
+            transform: rotateY(-180deg);
+        }
+
+        /* Cover Styles */
+        .cover-front {
+            background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://i.pinimg.com/736x/f6/8b/6d/f68b6db94905d42c3e5519894e19894e.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 8px double var(--gold);
+        }
+
+        .cover-front h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Typography */
+        h2 { font-family: 'Cinzel', serif; color: var(--accent-green); font-size: 1.2rem; margin: 0 0 10px 0; border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+        h3 { font-family: 'Playfair Display', serif; color: var(--gold); margin: 10px 0 5px 0; font-size: 1.4rem; }
+        p { font-size: 0.8rem; line-height: 1.5; color: var(--text-dark); margin: 5px 0; }
+        .rating { color: var(--gold); font-size: 1rem; }
+        
+        .toc-list { list-style: none; padding: 0; }
+        .toc-list li { margin: 8px 0; border-bottom: 1px dashed #ccc; display: flex; justify-content: space-between; font-size: 0.85rem; }
+
+        /* Store Image styling */
+        .store-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Chapter Page styling */
+        .chapter-hero {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: var(--accent-green);
+            color: white;
+        }
+
+        .chapter-hero h1 { font-family: 'Cinzel', serif; letter-spacing: 5px; }
+
+    </style>
+</head>
+<body>
+
+<div class="book" id="book">
+
+    <div class="page" id="p1" onclick="flip(this)" style="z-index: 25;">
+        <div class="front cover-front">
+            <h1>Mga pwedeng kainin ng mga mulluong</h1>
+            <p style="margin-top: 50px; font-size: 0.7rem; letter-spacing: 3px;">TAP TO OPEN</p>
+        </div>
+        <div class="back"></div>
+    </div>
+
+    <div class="page" id="p2" onclick="flip(this)" style="z-index: 24;">
+        <div class="front">
+            <h2>Table of Contents</h2>
+            <ul class="toc-list">
+                <li><span>I. Samgyupsal / Korean BBQ</span> <span>p.3</span></li>
+                <li><span>II. Steak Houses</span> <span>p.8</span></li>
+                <li><span>III. Fancy Bistro Dining</span> <span>p.15</span></li>
+                <li><span>IV. Cafés & Sweet Ends</span> <span>p.21</span></li>
+                <li><span>V. The Choice</span> <span>p.25</span></li>
+            </ul>
+        </div>
+        <div class="back"></div>
+    </div>
+
+    <div class="page" id="p3" onclick="flip(this)" style="z-index: 23;">
+        <div class="front chapter-hero" style="background-image: url('https://i.pinimg.com/736x/43/60/57/43605775153939578--korean-bbq-menu-korean-restaurant-menu.jpg'); background-size: cover;">
+            <div style="background: rgba(0,0,0,0.4); padding: 20px; width: 100%;">
+                <h1>CHAPTER I</h1>
+                <p style="color: white;">KOREAN BBQ / SAMGYUPSAL</p>
+            </div>
+        </div>
+        <div class="back"></div>
+    </div>
+
+    <div class="page" id="p4" onclick="flip(this)" style="z-index: 22;">
+        <div class="front">
+            <h2>Sibyullee</h2>
+            <img src="https://lh3.googleusercontent.com/p/AF1QipMoL0YpGvjR5Y-vR9w8uE6f6iI6q-Jz9z0-0-0" class="store-img">
+            <p><strong>Location:</strong> One Ayala, Makati</p>
+            <p><strong>Main:</strong> Volcano Kimchi Rice & Cheese BBQ</p>
+            <p><strong>Hours:</strong> 11 AM - 10 PM</p>
+            <div class="rating">★★★★★</div>
+        </div>
+        <div class="back"></div>
+    </div>
+
+    <div class="page" onclick="flip(this)" style="z-index: 21;"><div class="front"><h2>Soban K-Town</h2><img src="https://lh3.googleusercontent.com/p/AF1QipM..." class="store-img"><p>📍 Greenbelt 3 | 🍴 6-Flavor Pork Set</p></div><div class="back"></div></div>
+    <div class="page" onclick="flip(this)" style="z-index: 20;"><div class="front"><h2>Premier Samgyupsal</h2><img src="https://lh3.googleusercontent.com/p/AF1QipP..." class="store-img"><p>📍 MOA | 🍴 Unli Wagyu</p></div><div class="back"></div></div>
+    <div class="page" onclick="flip(this)" style="z-index: 19;"><div class="front"><h2>Yoshimeatsu</h2><img src="https://lh3.googleusercontent.com/p/AF1QipN..." class="store-img"><p>📍 Makati/MOA | 🍴 Japanese BBQ</p></div><div class="back"></div></div>
+
+    <div class="page" id="p8" onclick="flip(this)" style="z-index: 18;">
+        <div class="front chapter-hero" style="background-image: url('https://i.pinimg.com/736x/05/63/65/05636543283375524--steakhouse-interior-restaurant-interior-design.jpg'); background-size: cover;">
+            <div style="background: rgba(0,0,0,0.5); padding: 20px; width: 100%;">
+                <h1>CHAPTER II</h1>
+                <p style="color: white;">STEAK HOUSES</p>
+            </div>
+        </div>
+        <div class="back"></div>
+    </div>
+
+    <div class="page" onclick="flip(this)" style="z-index: 17;"><div class="front"><h2>Ikinari Steak</h2><p>📍 One Ayala | 🍴 Wild Steak</p></div><div class="back"></div></div>
+    <div class="page" onclick="flip(this)" style="z-index: 16;"><div class="front"><h2>The Penthouse 8747</h2><p>📍 Ayala Ave | 🍴 Rooftop Steak</p></div><div class="back"></div></div>
+    <div class="page" onclick="flip(this)" style="z-index: 15;"><div class="front"><h2>Dillingers 1903</h2><p>📍 Greenbelt 3 | 🍴 Tomahawk</p></div><div class="back"></div></div>
+    <div class="page" onclick="flip(this)" style="z-index: 14;"><div class="front"><h2>Mad Mark's</h2><p>📍 Greenbelt 3 | 🍴 Signature Steak</p></div><div class="back"></div></div>
+    <div class="page" onclick="flip(this)" style="z-index: 13;"><div class="front"><h2>Prime Steakhouse</h2><p>📍 MOA | 🍴 Unlimited Ribeye</p></div><div class="back"></div></div>
+    <div class="page" onclick="flip(this)" style="z-index: 12;"><div class="front"><h2>Route 95</h2><p>📍 MOA Area | 🍴 Smoked Ribs</p></div><div class="back"></div></div>
+
+    <div class="page" id="p15" onclick="flip(this)" style="z-index: 11;">
+        <div class="front chapter-hero" style="background-image: url('https://i.pinimg.com/736x/02/84/99/02849941013792746--bistro-interior-cafe-interior.jpg'); background-size: cover;">
+            <div style="background: rgba(0,0,0,0.5); padding: 20px; width: 100%;">
+                <h1>CHAPTER III</h1>
+                <p style="color: white;">FANCY BISTRO DINING</p>
+            </div>
+        </div>
+        <div class="back"></div>
+    </div>
+
+    <div class="page" onclick="flip(this)" style="z-index: 10;"><div class="front"><h2>Texas Roadhouse</h2><p>📍 One Ayala | 🍴 Free Rolls & Steaks</p></div><div class="back"></div></div>
+    <div class="page" onclick="flip(this)" style="z-index: 9;"><div class="front"><h2>Italianni's</h2><p>📍 Greenbelt 3 | 🍴 Pasta & Wine</p></div><div class="back"></div></div>
+    <div class="page" onclick="flip(this)" style="z-index: 8;"><div class="front"><h2>Olive Garden</h2><p>📍 MOA / Makati | 🍴 Unlimited Salad</p></div><div class="back"></div></div>
+    <div class="page" onclick="flip(this)" style="z-index: 7;"><div class="front"><h2>TGI Fridays</h2><p>📍 G3 / MOA | 🍴 Jack Daniels Ribs</p></div><div class="back"></div></div>
+    <div class="page" onclick="flip(this)" style="z-index: 6;"><div class="front"><h2>Watami</h2><p>📍 Ayala / MOA | 🍴 Japanese Dining</p></div><div class="back"></div></div>
+
+    <div class="page" id="p21" onclick="flip(this)" style="z-index: 5;">
+        <div class="front chapter-hero" style="background-image: url('https://i.pinimg.com/736x/00/21/11/00211174978315392--coffee-shop-interiors-cafe-interiors.jpg'); background-size: cover;">
+            <div style="background: rgba(0,0,0,0.5); padding: 20px; width: 100%;">
+                <h1>CHAPTER IV</h1>
+                <p style="color: white;">CAFÉS & SWEET ENDS</p>
+            </div>
+        </div>
+        <div class="back"></div>
+    </div>
+
+    <div class="page" onclick="flip(this)" style="z-index: 4;"><div class="front"><h2>Starbucks</h2><p>📍 Everywhere | 🍴 Coffee & Pastries</p></div><div class="back"></div></div>
+    <div class="page" onclick="flip(this)" style="z-index: 3;"><div class="front"><h2>Cooper's Coffee House</h2><p>📍 Greenbelt 3 | 🍴 Specialty Brew</p></div><div class="back"></div></div>
+    <div class="page" onclick="flip(this)" style="z-index: 2;"><div class="front"><h2>Matcha Tokyo / BLK 513</h2><p>📍 One Ayala / G3 | 🍴 Matcha & Froyo</p></div><div class="back"></div></div>
+
+    <div class="page" id="p25" style="z-index: 1;">
+        <div class="front" style="justify-content: center; text-align: center; background-color: var(--charcoal); color: var(--gold); border: 4px double var(--gold);">
+            <h1>Saan tayo kakain, Mulluong?</h1>
+            <p style="color: white; margin-top: 20px;">Send me a screenshot of your choice!</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function flip(el) {
+        el.classList.toggle('flipped');
+        
+        // Z-Index Management to ensure flipping logic works correctly
+        if (el.classList.contains('flipped')) {
+            setTimeout(() => {
+                el.style.zIndex = 1;
+            }, 600);
+        } else {
+            // Re-stacking original z-index on flip back
+            const originalZ = 26 - parseInt(el.id.replace('p',''));
+            el.style.zIndex = isNaN(originalZ) ? 2 : originalZ;
+        }
+    }
+
+    // Logic for flipping back (if user clicks on a previously flipped page)
+    document.querySelectorAll('.back').forEach(backSide => {
+        backSide.addEventListener('click', (e) => {
+            e.stopPropagation();
+            backSide.parentElement.classList.remove('flipped');
+            // Restore Z index
+            const pageId = backSide.parentElement.id;
+            const originalZ = 26 - parseInt(pageId.replace('p',''));
+            backSide.parentElement.style.zIndex = isNaN(originalZ) ? 2 : originalZ;
+        });
+    });
+</script>
+
+</body>
+</html>
